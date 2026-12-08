@@ -1,5 +1,8 @@
 (() => {
   window.addEventListener("DOMContentLoaded", () => {
+    const userInput = document.querySelector("input[name='user']");
+    console.log(userInput)
+
     const passwordVisibleIcon = document.getElementById("password-visible");
     const passwordHiddenIcon = document.getElementById("password-hidden");
     const passwordInput = document.querySelector("input[name='password']");

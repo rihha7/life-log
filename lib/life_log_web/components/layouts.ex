@@ -35,40 +35,44 @@ defmodule LifeLogWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
-        </a>
-      </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </header>
+    <main class="flex-1 bg-slate-300/30 text-[0.93rem] tracking-wide">
+      <section id="dashboard-navbar" class="w-63 h-full fixed top-0 left-0 bg-slate-300/40 px-2 py-3 flex flex-col font-poppins font-medium">
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
-        {render_slot(@inner_block)}
-      </div>
+      <div class="flex items-center text-lg pl-1 py-0.5 group relative space-x-2">
+          <.dashboard_logo />
+          <p class="font-bold opacity-70">LifeLog</p>
+        </div>
+
+        <div class="flex flex-col space-y-7 mt-5">
+
+          <!-- DAILY -->
+          <div class="flex flex-col space-y-1.25">
+            <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Daily</p>
+            <.nav_link link="Dashboard" selected icon="home" />
+            <.nav_link link="Reminders" icon="bell" />
+            <.nav_link link="Schedule" icon="calendar" /> <!-- daily routine -->
+          </div>
+
+          <!-- GOALS -->
+          <div class="flex flex-col space-y-1">
+            <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Goals</p>
+            <.nav_link link="Journal" icon="book" />
+            <.nav_link link="Health" icon="heart" />
+            <.nav_link link="Milestones" icon="map" />
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="flex flex-col space-y-1">
+            <p class="select-none uppercase text-xs font-jetbrains tracking-wider font-bold ml-2 mb-1.5">Account</p>
+            <.nav_link link="Settings" icon="settings" />
+            <.nav_link link="Profile" icon="profile" />
+          </div> 
+        </div>
+
+        <.logout_btn />
+      </section>
+      {render_slot(@inner_block)}
     </main>
-
-    <.flash_group flash={@flash} />
     """
   end
 

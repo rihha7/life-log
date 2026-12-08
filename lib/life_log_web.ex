@@ -89,6 +89,8 @@ defmodule LifeLogWeb do
 
       # Icon UI components
       import LifeLogWeb.IconComponents
+      # Sidebar components
+      import LifeLogWeb.SidebarComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
