@@ -49,3 +49,13 @@
   }
 }
 
+
+html, body { overscroll-behavior-x: none; }
+
+.ease-hover { transition: font-weight 200ms ease, color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease; }
+
+
+section#dashboard-grid {
+  display: grid;
+  /* grid-template: ; */
+}
